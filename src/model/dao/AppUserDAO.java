@@ -56,13 +56,22 @@ public class AppUserDAO {
         return null;
     }
 
+    public boolean deleteUser(int studentId) throws SQLException {
+        String sql = "DELETE FROM app_user where id =?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, studentId);
+            return pstmt.executeUpdate() > 0;
+        }
+    }
+
     private Student map(ResultSet rs) throws SQLException {
         Student student = new Student();
-        student.setFirstName(rs.getString(1));
-        student.setLastName(rs.getString(2));
-        student.setEmail(rs.getString(3));
-        student.setPassword(rs.getString(4));
-        student.setMobile((rs.getString(5)));
+        student.setStudentId(rs.getInt("id"));
+        student.setFirstName(rs.getString("first_name"));
+        student.setLastName(rs.getString("last_name"));
+        student.setEmail(rs.getString("email"));
+        student.setPassword(rs.getString("password"));
+        student.setMobile((rs.getString("mobile")));
         return student;
     }
 

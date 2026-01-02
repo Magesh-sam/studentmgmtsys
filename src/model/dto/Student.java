@@ -2,18 +2,20 @@ package model.dto;
 
 public class Student {
 
+    private int studentId;
     private String firstName;
     private String lastName;
     private String email;
     private String password;
     private String mobile;
 
-    public Student(String firstName, String lastName, String email, String password, String mobile) {
+    public Student(String firstName, String lastName, String email, String password, String mobile, int studentId) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.password = password;
         this.mobile = mobile;
+        this.studentId = studentId;
     }
 
     public Student() {
@@ -59,8 +61,16 @@ public class Student {
         this.mobile = mobile;
     }
 
-    public String getFullName(){
-        return this.firstName +" "+this.lastName;
+    public String getFullName() {
+        return this.firstName + " " + this.lastName;
+    }
+
+    public int getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(int studentId) {
+        this.studentId = studentId;
     }
 
 }
